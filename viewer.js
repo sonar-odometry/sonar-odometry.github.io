@@ -29,19 +29,19 @@ film.ontimeupdate=()=>{let now=chapters.filter(b=>+b.dataset.time<=film.currentT
 film.onended=()=>{film.controls=false;start.hidden=false};
 film.onplay=()=>{start.hidden=true;film.controls=true;stop()};
 const figures=[
- ["framework","System overview","Overlapping four-view windows connect acoustic motion estimates. The offline pose graph can also use the gyroscope to constrain heading."],
- ["platform","Robot and field sites","A submerged sonar and a mast-mounted LiDAR share a rigid frame. The two rows show the training and validation site in Pool 1 and the unseen test site in Pool 2."],
- ["reference","Ground-truth calibration","Timing alignment and offline LiDAR–inertial optimization reduce the Pool 1 wall residual from 11.80 to 8.12 mm across ten recordings."],
- ["rays","Ray consensus","Run 202305 shows the 136 valid votes of the controlled Dynamic model, their consensus and the refined translation. The pointmap uses ground-truth poses."],
- ["tracks","Position and heading","Eight held-out paths start from a common pose. For the two Fold 0 recordings, position and heading errors are plotted against distance travelled."],
- ["robustness","Sonar robustness","Sixty matched models face speckle, dropped pings and shorter sensing ranges across 2,448 trials. The model weights remain frozen."],
- ["transfer","Zero-shot transfer","On Pool 2, the panels show frozen Fold 0 paths over the LiDAR map. Bars compare all five recordings, averaging the learned models across five checkpoints."]
+ ["framework","System overview","Overview of AcousticRayOdom. The illustrated robot represents the inference configuration. Four time-stamped sonar views provide local motion evidence on a 16 × 12 range–bearing grid with 192 voting cells. An offline pose graph integrates bidirectional motion estimates and optional gyroscope measurements. Dashed arrows denote training-only signals. Above-water LiDAR and inertial measurements provide offline reference poses for supervision and evaluation. Neither inference mode requires LiDAR. The experimental platform is shown in Fig. 3."],
+ ["rays","Ray consensus","Controlled Dynamic model on held-out Seq. 202305. (a) Log-scaled echo. (b) Weights on the 192-cell grid. (c) Origin votes from the 136 valid cells, their weighted mean, and the refined translation. (d) Predicted acoustic endpoints accumulated using reference poses for visualization, colored by log echo intensity."],
+ ["platform","Robot and field sites","(a) Platform with a submerged forward-looking sonar and a mast-mounted above-water LiDAR. (b)–(c) Daytime views and nighttime trials in Pool 1 (top) and Pool 2 (bottom). (d) LiDAR returns and example reference trajectories at the same scale."],
+ ["reference","Temporal calibration","Temporal calibration and reference trajectory reconstruction in Pool 1. (a) The yaw increments align at a +210 ms offset. (b) Pool-wall registration error by recording. (c) Online and offline trajectories at a turn in Seq. 204703."],
+ ["tracks","Position and heading","Raw trajectories on held-out segments of the full-model benchmark. (a)–(h) Planar paths in metres with equal axis scaling within each panel. Each trajectory is expressed relative to its first pose, and circles mark the common initial pose. Panel (f) uses the first segment of Seq. 202659. (i),(j) Absolute position and wrapped heading errors versus cumulative reference distance on the two Fold 0 test recordings, sharing a distance axis within each recording (vertical scales differ)."],
+ ["robustness","Sonar robustness","Mean ATE of the controlled models. (a) Clean data and five noise and ping-loss conditions. (b) Reduced acoustic range. The dashed line gives the ATE of online above-water LiDAR odometry on the original recordings."],
+ ["transfer","Zero-shot transfer","Zero-shot odometry in Pool 2. (a)–(c) For visualization, independently estimated trajectories are placed at the reference start pose, and the gray LiDAR contours provide spatial context only. Learned methods use frozen Fold 0 checkpoints. (d) Raw ATE on all five recordings, averaged over the five frozen checkpoints for each learned method."]
 ];
 const choices=figures.map(([file,title,caption],i)=>{
  let b=document.createElement('button');b.innerHTML='<span>0'+(i+1)+'</span>'+title;b.type='button';$('gallery').append(b);
  b.onclick=()=>{
   choices.forEach(k=>k.setAttribute('aria-pressed',String(k===b)));
-  $('figure').src='assets/'+file+'.webp?v=anon1';$('figure').alt=title;
+  $('figure').src='assets/'+file+'.webp?v=5e1c6334d6';$('figure').alt=title;
   $('figtitle').textContent='Fig. '+(i+1)+' · '+title;$('figtext').textContent=caption;
   $('caption').textContent=caption;$('zoomTitle').textContent=$('figtitle').textContent
  };
